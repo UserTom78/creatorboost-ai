@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/creatorboost-ai/sw.js', { scope: '/creatorboost-ai/' })})}
