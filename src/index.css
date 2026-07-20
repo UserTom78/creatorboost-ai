@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-base-200 dark:border-base-700;
+  }
+
+  ::selection {
+    @apply bg-coral-500/30;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff5a36;
+    outline-offset: 2px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 dark:bg-base-800/60 backdrop-blur-xl border border-white/20 dark:border-white/5;
+  }
+
+  .btn-gradient {
+    @apply bg-gradient-record text-white font-medium shadow-glow transition-transform hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-xl2 border border-base-200 dark:border-base-700 bg-white dark:bg-base-800 shadow-card;
+  }
+
+  .skeleton {
+    @apply animate-pulse bg-base-200 dark:bg-base-700 rounded-lg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide horizontal overflow globally per mobile-first requirement */
+#root {
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
